@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: deutschlex-backend
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/deutschlex}
+    username: ${SPRING_DATASOURCE_USERNAME:deutschlex}
+    password: ${SPRING_DATASOURCE_PASSWORD:deutschlex_dev}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  data:
+    redis:
+      host: ${SPRING_REDIS_HOST:localhost}
+      port: ${SPRING_REDIS_PORT:6379}
+      timeout: 2000ms
+    elasticsearch:
+      uris: ${SPRING_ELASTICSEARCH_URIS:http://localhost:9200}
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3600000  # 1 hour
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+jwt:
+  secret: ${JWT_SECRET:dev-secret-change-in-production-min-32-chars}
+  expiration: 86400000   # 24 hours
+  refresh-expiration: 604800000  # 7 days
+
+deutschlex:
+  cors:
+    allowed-origins:
+      - http://localhost:3000
+      - https://deutschlex.app
+  cache:
+    word-ttl: 3600          # 1 hour in seconds
+    search-ttl: 300         # 5 minutes

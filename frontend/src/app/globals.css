@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', sans-serif;
+  --font-playfair: 'Playfair Display', serif;
+}
+
+.font-playfair {
+  font-family: var(--font-playfair);
+}
+
+/* Article color coding — a DeutschLex signature */
+.article-der  { @apply text-blue-400; }
+.article-die  { @apply text-pink-400; }
+.article-das  { @apply text-emerald-400; }
+
+/* CEFR badge colours */
+.cefr-A1 { @apply bg-green-900 text-green-300; }
+.cefr-A2 { @apply bg-green-800 text-green-200; }
+.cefr-B1 { @apply bg-yellow-900 text-yellow-300; }
+.cefr-B2 { @apply bg-yellow-800 text-yellow-200; }
+.cefr-C1 { @apply bg-orange-900 text-orange-300; }
+.cefr-C2 { @apply bg-red-900 text-red-300; }
