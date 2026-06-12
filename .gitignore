@@ -59,3 +59,22 @@ yarn-error.log*
 coverage/
 .nyc_output/
 htmlcov/
+tmp/
+
+# Local Netlify folder
+.netlify
+
+# InsForge & AI agent skills
+.insforge
+.agent
+.agents
+.augment
+.claude
+.cline
+.github/copilot*
+.kilocode
+.qoder
+.qwen
+.roo
+.trae
+.windsurf

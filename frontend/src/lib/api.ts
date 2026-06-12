@@ -2,7 +2,7 @@ import axios from 'axios';
 import type { WordDetail, SearchResult } from '@/types/word';
 
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080',
+  baseURL: process.env.NEXT_PUBLIC_API_URL || '',
   timeout: 5000,
   headers: {
     'Content-Type': 'application/json',

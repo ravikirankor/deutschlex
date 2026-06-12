@@ -1,0 +1,38 @@
+[build]
+  command = "npm run build"
+  publish = "frontend/.next"
+  functions = "netlify/functions"
+
+[dev]
+  command = "npm --prefix frontend run dev"
+  targetPort = 3000
+  port = 8888
+  publish = "frontend/.next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[[redirects]]
+  from = "/api/v1/word/:word"
+  to = "/.netlify/functions/word?word=:word"
+  status = 200
+
+[[redirects]]
+  from = "/api/v1/noun/:word"
+  to = "/.netlify/functions/word?word=:word&type=noun"
+  status = 200
+
+[[redirects]]
+  from = "/api/v1/verb/:word"
+  to = "/.netlify/functions/word?word=:word&type=verb"
+  status = 200
+
+[[redirects]]
+  from = "/api/v1/adjective/:word"
+  to = "/.netlify/functions/word?word=:word&type=adjective"
+  status = 200
+
+[[redirects]]
+  from = "/api/v1/search"
+  to = "/.netlify/functions/search"
+  status = 200

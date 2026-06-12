@@ -1,0 +1,20 @@
+{
+  "name": "deutschlex",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "npm --prefix frontend ci && npm --prefix frontend run build",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "dictionary:build-import": "node scripts/build-wiktionary-index-import.js",
+    "functions:check": "node -c netlify/functions/word.js && node -c netlify/functions/search.js"
+  },
+  "dependencies": {
+    "@insforge/sdk": "^1.4.0",
+    "@netlify/plugin-nextjs": "^5.8.1",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.38.1"
+  }
+}

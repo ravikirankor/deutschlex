@@ -35,11 +35,9 @@ DeutschLex is a comprehensive German language learning platform that provides in
 ### Backend
 | Technology | Purpose |
 |---|---|
-| Spring Boot 3 (Java 21) | REST API |
+| Netlify Functions (Node.js) | Deployable REST API |
 | PostgreSQL | Primary database |
-| Redis | Response caching |
-| Elasticsearch | Full-text word search |
-| Spring Security + JWT | Authentication |
+| Spring Boot 3 (Java 21) | Legacy/local reference implementation |
 
 ### Infrastructure
 | Technology | Purpose |
@@ -118,7 +116,7 @@ cd deutschlex
 docker-compose up -d postgres redis elasticsearch
 ```
 
-### 3. Start the backend
+### 3. Start the legacy Spring backend
 
 ```bash
 cd backend
@@ -136,6 +134,72 @@ npm run dev
 ```
 
 Frontend runs at: `http://localhost:3000`
+
+### Netlify deployment
+
+This repository now includes a Netlify Functions backend under `netlify/functions`.
+The stable API routes remain:
+
+| Method | Endpoint | Function |
+|--------|----------|----------|
+| GET | `/api/v1/word/{word}` | `word` |
+| GET | `/api/v1/noun/{word}` | `word?type=noun` |
+| GET | `/api/v1/verb/{word}` | `word?type=verb` |
+| GET | `/api/v1/adjective/{word}` | `word?type=adjective` |
+| GET | `/api/v1/search?q={query}` | `search` |
+
+Set these Netlify environment variables:
+
+```bash
+DATABASE_URL=postgres://...
+CORS_ORIGIN=https://your-site.netlify.app,https://localhost,http://localhost,capacitor://localhost
+INSFORGE_URL=https://your-appkey.eu-central.insforge.app
+INSFORGE_API_KEY=server-only-insforge-api-key
+```
+
+If InsForge is configured, the Netlify Functions query `dictionary_words` first.
+Missing search results fall back to Wiktionary and are cached back into InsForge
+as lightweight dictionary index rows. If InsForge and `DATABASE_URL`/`PG*`
+variables are not set, the functions use a small starter dictionary for local
+testing.
+
+For local Netlify development:
+
+```bash
+npm install
+npm run dev
+```
+
+The frontend now defaults to same-origin `/api/...` requests. Set `NEXT_PUBLIC_API_URL`
+only when you intentionally want the frontend to call a separate API host.
+
+### Dictionary import
+
+The InsForge-backed dictionary cache uses these public tables:
+
+| Table | Purpose |
+|-------|---------|
+| `dictionary_words` | Lemma, normalized lemma, part of speech, noun article/gender/plural, source metadata |
+| `dictionary_definitions` | Ordered meanings for a word |
+| `dictionary_examples` | Ordered example sentences |
+| `dictionary_verb_forms` | Optional normalized verb forms |
+
+Generate a Wiktionary category import SQL file:
+
+```bash
+npm run dictionary:build-import
+```
+
+For smaller or scheduled chunks:
+
+```bash
+WIKTIONARY_VERB_LIMIT=3000 WIKTIONARY_NOUN_LIMIT=3000 npm run dictionary:build-import
+npx @insforge/cli db import tmp/insforge-dictionary-import.sql
+```
+
+The current importer stores Wiktionary noun and verb category index rows. Full
+definitions and examples are still fetched live from Wiktionary for words that
+need detail hydration.
 
 ---
 
